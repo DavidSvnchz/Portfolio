@@ -1,0 +1,207 @@
+/* =========================================================
+   PORTFOLIO DAVID — Contacto/contacto.css
+   Estilos propios de la página de contacto.
+   Las variables, header, footer y botones vienen de ../EstilosIndex/styles.css
+   ========================================================= */
+
+/* ---------- Cabecera ---------- */
+.contact-hero {
+  position: relative;
+  padding: calc(var(--header-h) + 5rem) 0 3rem;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+}
+
+.contact-hero__title {
+  margin: 1.6rem 0 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(3.5rem, 11vw, 7rem);
+  font-weight: 700; line-height: 1; letter-spacing: -.04em;
+  background: var(--grad);
+  background-size: 200% 200%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  animation: gradientShift 8s ease infinite, fadeUp .9s .15s var(--ease) both;
+}
+.contact-hero__dot { animation: blink 1.4s steps(1) infinite; }
+
+.contact-hero__text {
+  max-width: 580px; margin-inline: auto;
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  color: var(--ink-soft);
+  animation: fadeUp .9s .35s var(--ease) both;
+}
+
+/* ---------- Layout ---------- */
+.contact-section { padding-top: 2rem; }
+
+.contact {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+/* ---------- Formulario ---------- */
+.contact-form {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 8px);
+  padding: clamp(1.5rem, 4vw, 2.6rem);
+  box-shadow: var(--shadow);
+}
+.contact-form__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  margin-bottom: 1.8rem;
+}
+
+.field { position: relative; margin-bottom: 1.6rem; }
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 1.35rem 1rem .55rem;
+  font: inherit; color: var(--ink);
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  outline: none;
+  transition: border-color .3s, box-shadow .3s, background .3s;
+}
+.field textarea { resize: vertical; min-height: 150px; }
+.field select {
+  appearance: none; -webkit-appearance: none;
+  cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--accent-2) 50%),
+                    linear-gradient(135deg, var(--accent-2) 50%, transparent 50%);
+  background-position: calc(100% - 22px) 55%, calc(100% - 16px) 55%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+.field select option { background: var(--surface); color: var(--ink); }
+
+/* Etiqueta flotante */
+.field label {
+  position: absolute; left: 1rem; top: 1rem;
+  color: var(--ink-soft);
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform .3s var(--ease), color .3s;
+}
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field textarea:focus + label,
+.field textarea:not(:placeholder-shown) + label,
+.field select:focus + label,
+.field select:valid + label {
+  transform: translateY(-.65rem) scale(.78);
+  color: var(--accent-2);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px rgba(155, 48, 255, .18), 0 0 22px -6px rgba(155, 48, 255, .7);
+}
+
+/* Estados de validación (clases que pone contacto.js) */
+.field.valid input,
+.field.valid select,
+.field.valid textarea { border-color: rgba(155, 48, 255, .6); }
+
+.field.invalid input,
+.field.invalid select,
+.field.invalid textarea {
+  border-color: #ff5c8a;
+  animation: shake .4s;
+}
+.field__error {
+  display: block;
+  min-height: 1.2em;
+  margin-top: .35rem; padding-left: .3rem;
+  font-size: .82rem; color: #ff5c8a;
+}
+.field__counter {
+  position: absolute; right: .9rem; bottom: 2.2rem;
+  font-size: .75rem; color: var(--ink-soft);
+  pointer-events: none;
+}
+.field__counter.limit { color: var(--accent-2); }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-6px); }
+  75%      { transform: translateX(6px); }
+}
+
+.contact-form__submit { width: 100%; justify-content: center; }
+.contact-form__submit:disabled { opacity: .7; cursor: wait; transform: none; }
+.contact-form__submit svg { font-size: 1.1rem; transition: transform .4s var(--ease); }
+.contact-form__submit:hover svg { transform: translate(4px, -4px); }
+.contact-form__submit.sent { animation: sentPulse .8s var(--ease); }
+@keyframes sentPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(155, 48, 255, .8); }
+  100% { box-shadow: 0 0 0 18px rgba(155, 48, 255, 0); }
+}
+
+/* ---------- Tarjetas de información ---------- */
+.contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.info-card {
+  display: flex; gap: 1.1rem; align-items: flex-start;
+  padding: 1.6rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: border-color .4s, box-shadow .4s var(--ease);
+}
+.info-card:hover { border-color: rgba(155, 48, 255, .45); box-shadow: var(--shadow-lg); }
+.info-card h3 { font-family: var(--font-serif); font-size: 1.3rem; margin-bottom: .2rem; }
+.info-card p { color: var(--ink-soft); font-size: .95rem; line-height: 1.6; }
+
+.info-card__icon {
+  flex-shrink: 0;
+  width: 52px; height: 52px;
+  display: grid; place-items: center;
+  font-size: 1.5rem; color: #fff;
+  background: var(--grad);
+  border-radius: 14px;
+  box-shadow: 0 10px 20px -8px rgba(155, 48, 255, .7);
+}
+.info-card__link {
+  color: var(--accent-2);
+  word-break: break-all;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0 1px; background-repeat: no-repeat; background-position: left bottom;
+  transition: background-size .4s var(--ease);
+}
+.info-card__link:hover { background-size: 100% 1px; }
+
+.info-card--social {
+  flex: 1;
+  flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+}
+/* Mismo estilo que el título "Hablemos." */
+.info-card--social h3 {
+  margin-bottom: 1.4rem;
+  font-size: clamp(2.1rem, 4vw, 2.8rem);
+  font-weight: 700; line-height: 1.1; letter-spacing: -.03em;
+  background: var(--grad);
+  background-size: 200% 200%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  animation: gradientShift 8s ease infinite;
+}
+.info-card--social .social__link { width: 72px; height: 72px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .contact { grid-template-columns: 1fr; }
+}

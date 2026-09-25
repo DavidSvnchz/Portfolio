@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio de David, desarrollador web en formación (DAW).">
+  <title>David | Portfolio</title>
+  <link rel="stylesheet" href="EstilosIndex/styles.css">
+</head>
+<body>
+
+  <!-- Barra de progreso de scroll -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ===== NAVEGACIÓN ===== -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#inicio" class="nav__logo" aria-label="David - Inicio"><img src="img/LogoEntrelazadoTransparente.png" alt="Logo de David"></a>
+
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="#inicio" class="nav__link active">Inicio</a></li>
+        <li><a href="#sobre-mi" class="nav__link">Sobre mí</a></li>
+        <li><a href="#habilidades" class="nav__link">Habilidades</a></li>
+        <li><a href="#proyectos" class="nav__link">Proyectos</a></li>
+        <li><a href="#empresas" class="nav__link">Valor</a></li>
+        <li><a href="Contacto/contacto.html" class="nav__link">Contacto</a></li>
+      </ul>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== INICIO ===== -->
+    <section class="hero" id="inicio">
+      <div class="hero__blob hero__blob--1"></div>
+      <div class="hero__blob hero__blob--2"></div>
+      <div class="hero__blob hero__blob--3"></div>
+      <div class="hero__grid"></div>
+
+      <div class="hero__content container">
+        <p class="hero__badge"><span class="dot"></span> Estudiante de DAW · Abierto a oportunidades</p>
+
+        <h1 class="hero__title">
+          <span class="hero__hello">Hola, soy</span>
+          <span class="hero__name" id="heroName">David</span>
+        </h1>
+
+        <p class="hero__slogan">
+          Transformo ideas en experiencias digitales: creatividad con estructura,
+          código con propósito y un crecimiento que no se detiene.
+        </p>
+
+        <p class="hero__typing">
+          &lt; <span id="typing"></span><span class="cursor">|</span> /&gt;
+        </p>
+
+        <div class="hero__actions">
+          <a href="#proyectos" class="btn btn--primary">Ver proyectos</a>
+          <a href="#sobre-mi" class="btn btn--ghost">Conóceme</a>
+        </div>
+      </div>
+
+      <a href="#sobre-mi" class="hero__scroll" aria-label="Bajar a Sobre mí">
+        <span class="mouse"><span class="wheel"></span></span>
+      </a>
+    </section>
+
+    <!-- ===== SOBRE MÍ ===== -->
+    <section class="section" id="sobre-mi">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__tag">01 · Sobre mí</span>
+          <h2 class="section__title">Crear, comprender y <em>mantener</em></h2>
+        </div>
+
+        <div class="about">
+          <div class="about__visual reveal reveal--left">
+            <div class="about__card tilt">
+              <div class="about__avatar"><img src="img/LogoEntrelazadoTransparente.png" alt="Logo de David"></div>
+              <h3>David</h3>
+              <p>Desarrollo de Aplicaciones Web</p>
+              <ul class="about__facts">
+                <li><strong>26</strong><span>años</span></li>
+                <li><strong>DAW</strong><span>en curso</span></li>
+                <li><strong>∞</strong><span>ganas</span></li>
+              </ul>
+            </div>
+
+            <div class="about__social">
+              <h3>Conóceme</h3>
+              <p>Sígueme y echa un vistazo a lo que voy creando.</p>
+              <ul class="social">
+                
+                <li>
+                  <a href="https://github.com/DavidSvnchz" class="social__link social__link--github" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <img src="img/Git.png" alt="">
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="https://www.instagram.com/davidsvnchz/"class="social__link social__link--instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <img src="img/instagram.webp" alt="">
+                  </a>
+                </li>
+                
+                <li>
+                  <a href="https://www.linkedin.com/in/david-s%C3%A1nchez-serradilla-8bb605296/?isSelfProfile=true" class="social__link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <img src="img/Linkdn.webp" alt="">
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="about__text reveal reveal--right">
+            <p>Mi nombre es David, tengo 26 años y he dedicado gran parte de mi vida laboral al sector de la hostelería, un entorno que me enseñó a gestionar equipos, trabajar bajo presión y entender que la unión y la constancia son la base de cualquier proyecto sólido. Desde pequeño he sentido una profunda conexión con el arte y la ficción. Siempre me ha fascinado la idea de crear algo nuevo, algo capaz de perdurar y servir de inspiración. Para mí, crear no es solo imaginar: es comprender, construir y, sobre todo, mantener. Porque crear puede ser sencillo; lo verdaderamente difícil es sostener esa esencia que hace que algo sea especial. Tras varios años en hostelería comprendí que mi vocación no estaba en diseñar ambientes acogedores o preparar el cóctel perfecto, sino en crear experiencias digitales, en dar forma a ideas a través del desarrollo web. Esa búsqueda de creatividad, estructura y evolución constante me llevó a iniciar mis estudios en Desarrollo de Aplicaciones Web (DAW), donde estoy construyendo los cimientos de mi nueva etapa profesional. Hoy me encuentro en pleno crecimiento, aprendiendo tecnologías como HTML, CSS, Java y Linux, y descubriendo cada día nuevas formas de transformar ideas en proyectos reales. Mi objetivo es seguir desarrollándome como profesional, aportar valor a través de soluciones funcionales y creativas, y construir un camino sólido dentro del mundo del desarrollo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HABILIDADES ===== -->
+    <section class="section section--alt" id="habilidades">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__tag">02 · Habilidades</span>
+          <h2 class="section__title">Lo que sé hacer y <em>cómo lo hago</em></h2>
+        </div>
+
+        <div class="skills">
+          <!-- Técnicas -->
+          <div class="skills__col reveal">
+            <h3 class="skills__heading">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg>
+              Habilidades técnicas
+            </h3>
+            <ul class="skill-list">
+              <li class="skill">
+                <span class="skill__icon skill__icon--html">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16l-1.5 16L12 21l-6.5-2z"/><path d="M8.5 8h7l-.5 5-3 1-3-1-.2-2"/></svg>
+                </span>
+                <div><h4>HTML5</h4><p>Maquetación semántica, estructura clara y buenas prácticas.</p></div>
+              </li>
+              <li class="skill">
+                <span class="skill__icon skill__icon--css">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16l-1.5 16L12 21l-6.5-2z"/><path d="M15.5 8h-7l.3 3h6.4l-.4 3-2.8 1-2.8-1"/></svg>
+                </span>
+                <div><h4>CSS3</h4><p>Diseño responsive, uso de flexbox, grid y creación de interfaces limpias y funcionales.</p></div>
+              </li>
+              <li class="skill">
+                <span class="skill__icon skill__icon--java">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14h11v3a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 15h1.5a2 2 0 0 1 0 4H16"/><path d="M9 3c-1 1.5 1 2.5 0 4M12.5 3c-1 1.5 1 2.5 0 4"/></svg>
+                </span>
+                <div><h4>Java</h4><p>Conocimientos de programación orientada a objetos, lógica básica y resolución de problemas.</p></div>
+              </li>
+              <li class="skill">
+                <span class="skill__icon skill__icon--linux">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 10 3 2-3 2M12 15h5"/></svg>
+                </span>
+                <div><h4>Linux</h4><p>Manejo de comandos, navegación por terminal y creación de scripts sencillos para automatizar tareas.</p></div>
+              </li>
+              <li class="skill">
+                <span class="skill__icon skill__icon--git">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 8v8M18 11c0 4-6 3-10.5 5.5"/></svg>
+                </span>
+                <div><h4>Git y GitHub</h4><p>Control de versiones, gestión de repositorios y trabajo organizado en proyectos.</p></div>
+              </li>
+              <li class="skill">
+                <span class="skill__icon skill__icon--design">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.5 0-1.2-1-1.5-1-2.5s.8-1.5 2-1.5H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>
+                </span>
+                <div><h4>Diseño web</h4><p>Enfoque en la usabilidad, la claridad visual y la coherencia estética.</p></div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Personales -->
+          <div class="skills__col reveal">
+            <h3 class="skills__heading">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>
+              Habilidades personales y profesionales
+            </h3>
+            <ul class="soft-list">
+              <li class="soft"><span class="soft__num">01</span>Gestión de equipos</li>
+              <li class="soft"><span class="soft__num">02</span>Trabajo bajo presión</li>
+              <li class="soft"><span class="soft__num">03</span>Comunicación efectiva</li>
+              <li class="soft"><span class="soft__num">04</span>Aprendizaje continuo</li>
+              <li class="soft"><span class="soft__num">05</span>Responsabilidad y constancia</li>
+              <li class="soft"><span class="soft__num">06</span>Trabajo en equipo</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROYECTOS ===== -->
+    <section class="section" id="proyectos">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__tag">03 · Proyectos</span>
+          <h2 class="section__title">Construyendo, <em>paso a paso</em></h2>
+        </div>
+
+        <div class="projects">
+          <!-- En curso -->
+          <div class="projects__block reveal">
+            <h3 class="projects__label"><span class="pulse"></span> Proyectos en curso</h3>
+
+            <article class="project-card tilt">
+              <div class="project-card__top">
+                <div class="project-card__icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7h-1V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h13a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M3 7h15M16.5 14h.01"/></svg>
+                </div>
+                <span class="chip">Python</span>
+              </div>
+
+              <h4 class="project-card__title">App de ahorro en Python</h4>
+              <p class="project-card__desc">
+                Aplicación para registrar ingresos y gastos, organizar objetivos de ahorro
+                y visualizar de forma sencilla la evolución de las finanzas personales.
+              </p>
+
+              <div class="project-card__status">
+                <span class="status-label">Estado del proyecto</span>
+                <ol class="steps">
+                  <li class="steps__item done">Planificación</li>
+                  <li class="steps__item current">Desarrollo</li>
+                  <li class="steps__item">Pruebas</li>
+                  <li class="steps__item">Lanzamiento</li>
+                </ol>
+              </div>
+
+              <button class="btn btn--dev" id="devButton" type="button">
+                <span class="dev-dot"></span> En desarrollo
+              </button>
+            </article>
+          </div>
+
+          <!-- Desplegados -->
+          <div class="projects__block reveal">
+            <h3 class="projects__label">Proyectos desplegados</h3>
+
+            <div class="soon">
+              <div class="soon__orbit">
+                <span class="soon__planet"></span>
+                <span class="soon__rocket">🚀</span>
+              </div>
+              <h4 class="soon__title">Próximamente<span class="soon__dots"><i>.</i><i>.</i><i>.</i></span></h4>
+              <p class="soon__text">
+                Aún no tengo proyectos publicados. Estoy trabajando en ellos con calma y
+                cuidado, porque lo importante no es solo lanzarlos, sino que merezcan la pena.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PUNTO 4 ===== -->
+    <section class="section section--dark" id="empresas">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__tag section__tag--light">04 · Cómo impulso tus proyectos </span>
+          <h2 class="section__title">Lo que aporto a <em>tu equipo</em></h2>
+        </div>
+
+        <div class="values">
+          <article class="value-card reveal tilt">
+            <span class="value-card__icon">⚡</span>
+            <h3>Proactividad</h3>
+            <p>Me anticipo a las necesidades y busco soluciones antes de que los problemas crezcan.</p>
+          </article>
+          <article class="value-card reveal tilt">
+            <span class="value-card__icon">🧠</span>
+            <h3>Capacidad de aprendizaje</h3>
+            <p>Aprendo rápido, pregunto sin miedo y convierto cada error en conocimiento.</p>
+          </article>
+          <article class="value-card reveal tilt">
+            <span class="value-card__icon">🤝</span>
+            <h3>Trabajo en equipo</h3>
+            <p>Años coordinando equipos en hostelería me enseñaron que juntos se llega más lejos.</p>
+          </article>
+          <article class="value-card reveal tilt">
+            <span class="value-card__icon">🧭</span>
+            <h3>Adaptabilidad</h3>
+            <p>Me ajusto a nuevos entornos, herramientas y ritmos de trabajo con naturalidad.</p>
+          </article>
+          <article class="value-card reveal tilt">
+            <span class="value-card__icon">🌱</span>
+            <h3>Motivación por crecer</h3>
+            <p>Cambié de sector por vocación: tengo hambre de mejorar cada día como profesional.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#inicio" class="nav__logo" aria-label="David - Inicio"><img src="img/LogoEntrelazadoTransparente.png" alt="Logo de David"></a>
+      <p>Diseñado y desarrollado con HTML, CSS y JavaScript · <span id="year"></span></p>
+    </div>
+  </footer>
+
+  <!-- Botón volver arriba -->
+  <button class="to-top" id="toTop" aria-label="Volver arriba">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <!-- Notificación -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="JsIndex/script.js"></script>
+</body>
+</html>

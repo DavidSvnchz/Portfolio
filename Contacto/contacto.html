@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contacta con David, desarrollador web en formación (DAW).">
+  <title>Contacto | David</title>
+  <link rel="stylesheet" href="../EstilosIndex/styles.css">
+  <link rel="stylesheet" href="contacto.css">
+</head>
+<body>
+
+  <!-- Barra de progreso de scroll -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ===== NAVEGACIÓN ===== -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="../index.html#inicio" class="nav__logo" aria-label="David - Inicio"><img src="../img/LogoEntrelazadoTransparente.png" alt="Logo de David"></a>
+
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="../index.html#inicio" class="nav__link">Inicio</a></li>
+        <li><a href="../index.html#sobre-mi" class="nav__link">Sobre mí</a></li>
+        <li><a href="../index.html#habilidades" class="nav__link">Habilidades</a></li>
+        <li><a href="../index.html#proyectos" class="nav__link">Proyectos</a></li>
+        <li><a href="../index.html#empresas" class="nav__link">Valor</a></li>
+        <li><a href="contacto.html" class="nav__link active" aria-current="page">Contacto</a></li>
+      </ul>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== CABECERA DE CONTACTO ===== -->
+    <section class="contact-hero">
+      <div class="hero__blob hero__blob--1"></div>
+      <div class="hero__blob hero__blob--2"></div>
+      <div class="hero__grid"></div>
+
+      <div class="container contact-hero__content">
+        <p class="hero__badge"><span class="dot"></span> Respondo lo antes posible</p>
+        <h1 class="contact-hero__title">Hablemos<span class="contact-hero__dot">.</span></h1>
+        <p class="contact-hero__text">
+          ¿Tienes una oportunidad, un proyecto o simplemente quieres saludar?
+          Escríbeme y empecemos a construir algo juntos.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== FORMULARIO + INFO ===== -->
+    <section class="section contact-section">
+      <div class="container contact">
+
+        <!-- Formulario -->
+        <form class="contact-form reveal reveal--left" id="contactForm" action="https://formspree.io/f/xeaoznej" method="POST" novalidate>
+          <h2 class="contact-form__title">Envíame un mensaje</h2>
+
+          <div class="field">
+            <input type="text" id="nombre" name="nombre" placeholder=" " autocomplete="name" required minlength="2">
+            <label for="nombre">Nombre</label>
+            <span class="field__error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <input type="email" id="email" name="email" placeholder=" " autocomplete="email" required>
+            <label for="email">Correo electrónico</label>
+            <span class="field__error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <select id="asunto" name="asunto" required>
+              <option value="" disabled selected hidden></option>
+              <option value="Oferta de empleo">Oferta de empleo</option>
+              <option value="Prácticas">Prácticas</option>
+              <option value="Colaboración en un proyecto">Colaboración en un proyecto</option>
+              <option value="Otro">Otro</option>
+            </select>
+            <label for="asunto">Asunto</label>
+            <span class="field__error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <textarea id="mensaje" name="mensaje" rows="6" placeholder=" " required minlength="10" maxlength="600"></textarea>
+            <label for="mensaje">Mensaje</label>
+            <span class="field__counter" id="counter">0 / 600</span>
+            <span class="field__error" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn btn--primary contact-form__submit">
+            Enviar mensaje
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>
+          </button>
+        </form>
+
+        <!-- Información -->
+        <aside class="contact-info">
+          <article class="info-card reveal reveal--right tilt">
+            <span class="info-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </span>
+            <div>
+              <h3>Correo</h3>
+              <!-- TODO: sustituir por tu correo -->
+              <a href="mailto:davidsvnchz@gmail.com" class="info-card__link" id="emailLink">davidsvnchz@gmail.com</a>
+            </div>
+          </article>
+
+          <article class="info-card reveal reveal--right tilt">
+            <span class="info-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-4V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zM10 5h4v2h-4z"/></svg>
+            </span>
+            <div>
+              <h3>Disponibilidad</h3>
+              <p>Abierto a prácticas y a mi primera oportunidad como desarrollador web.</p>
+            </div>
+          </article>
+
+          <article class="info-card info-card--social reveal reveal--right">
+            <h3>Encuéntrame en</h3>
+            <ul class="social">
+              <!-- TODO: sustituir por la URL de tu perfil de GitHub -->
+              <li>
+                <a href="https://github.com/DavidSvnchz" class="social__link social__link--github" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                  <img src="../img/Git.png" alt="">
+                </a>
+              </li>
+             
+              <li>
+                <a href="https://www.instagram.com/davidsvnchz/" class="social__link social__link--instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                  <img src="../img/instagram.webp" alt="">
+                </a>
+              </li>
+              <!-- TODO: sustituir por la URL de tu perfil de LinkedIn -->
+              <li>
+                <a href="https://www.linkedin.com/in/david-s%C3%A1nchez-serradilla-8bb605296/?isSelfProfile=true" class="social__link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                  <img src="../img/Linkdn.webp" alt="">
+                </a>
+              </li>
+            </ul>
+          </article>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="../index.html#inicio" class="nav__logo" aria-label="David - Inicio"><img src="../img/LogoEntrelazadoTransparente.png" alt="Logo de David"></a>
+      <p>Diseñado y desarrollado con HTML, CSS y JavaScript · <span id="year"></span></p>
+    </div>
+  </footer>
+
+  <!-- Botón volver arriba -->
+  <button class="to-top" id="toTop" aria-label="Volver arriba">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <!-- Notificación -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="contacto.js"></script>
+</body>
+</html>
