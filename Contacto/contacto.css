@@ -1,10 +1,3 @@
-/* =========================================================
-   PORTFOLIO DAVID — Contacto/contacto.css
-   Estilos propios de la página de contacto.
-   Las variables, header, footer y botones vienen de ../EstilosIndex/styles.css
-   ========================================================= */
-
-/* ---------- Cabecera ---------- */
 .contact-hero {
   position: relative;
   padding: calc(var(--header-h) + 5rem) 0 3rem;
@@ -33,7 +26,6 @@
   animation: fadeUp .9s .35s var(--ease) both;
 }
 
-/* ---------- Layout ---------- */
 .contact-section { padding-top: 2rem; }
 
 .contact {
@@ -43,7 +35,6 @@
   align-items: stretch;
 }
 
-/* ---------- Formulario ---------- */
 .contact-form {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -83,7 +74,6 @@
 }
 .field select option { background: var(--surface); color: var(--ink); }
 
-/* Etiqueta flotante */
 .field label {
   position: absolute; left: 1rem; top: 1rem;
   color: var(--ink-soft);
@@ -109,7 +99,6 @@
   box-shadow: 0 0 0 4px rgba(155, 48, 255, .18), 0 0 22px -6px rgba(155, 48, 255, .7);
 }
 
-/* Estados de validación (clases que pone contacto.js) */
 .field.valid input,
 .field.valid select,
 .field.valid textarea { border-color: rgba(155, 48, 255, .6); }
@@ -149,7 +138,6 @@
   100% { box-shadow: 0 0 0 18px rgba(155, 48, 255, 0); }
 }
 
-/* ---------- Tarjetas de información ---------- */
 .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
 
 .info-card {
@@ -188,7 +176,6 @@
   flex-direction: column; align-items: center; justify-content: center;
   text-align: center;
 }
-/* Mismo estilo que el título "Hablemos." */
 .info-card--social h3 {
   margin-bottom: 1.4rem;
   font-size: clamp(2.1rem, 4vw, 2.8rem);
@@ -201,7 +188,6 @@
 }
 .info-card--social .social__link { width: 72px; height: 72px; }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 980px) {
   .contact { grid-template-columns: 1fr; }
 }

@@ -1,8 +1,3 @@
-/* =========================================================
-   PORTFOLIO DAVID — script.js
-   JavaScript puro, sin librerías externas
-   ========================================================= */
-
 document.addEventListener("DOMContentLoaded", () => {
   const header      = document.getElementById("header");
   const navToggle   = document.getElementById("navToggle");
@@ -13,10 +8,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const toast       = document.getElementById("toast");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Año en el footer ---------- */
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  /* ---------- Nombre animado letra a letra ---------- */
   const heroName = document.getElementById("heroName");
   const name = heroName.textContent.trim();
   heroName.textContent = "";
@@ -28,7 +21,6 @@ document.addEventListener("DOMContentLoaded", () => {
     heroName.appendChild(span);
   });
 
-  /* ---------- Efecto máquina de escribir ---------- */
   const typingEl = document.getElementById("typing");
   const phrases = [
     "Desarrollador web en formación",
@@ -64,7 +56,6 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(type, 1200);
   }
 
-  /* ---------- Menú hamburguesa ---------- */
   function closeMenu() {
     navMenu.classList.remove("open");
     navToggle.classList.remove("open");
@@ -91,7 +82,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (window.innerWidth > 760) closeMenu();
   });
 
-  /* ---------- Scroll: header, barra de progreso y botón arriba ---------- */
   let ticking = false;
   function onScroll() {
     const scrollY = window.scrollY;
@@ -112,7 +102,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-  /* ---------- Enlace activo según la sección visible ---------- */
   const sections = document.querySelectorAll("main section[id]");
   const sectionObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -126,15 +115,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }, { rootMargin: "-45% 0px -50% 0px" });
   sections.forEach(section => sectionObserver.observe(section));
 
-  /* ---------- Animaciones al hacer scroll (reveal) ---------- */
-  // Retraso escalonado para elementos dentro de una misma cuadrícula
   document.querySelectorAll(".values, .skills, .projects").forEach(group => {
     group.querySelectorAll(".reveal").forEach((el, i) => {
       el.style.setProperty("--delay", `${i * 0.12}s`);
     });
   });
 
-  // Aparición escalonada de los elementos de las listas de habilidades
   document.querySelectorAll(".skill, .soft").forEach(item => {
     item.style.opacity = "0";
     item.style.transform = "translateY(15px)";
@@ -147,7 +133,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const el = entry.target;
       el.classList.add("visible");
 
-      // Si contiene listas, las animamos una a una
       el.querySelectorAll(".skill, .soft").forEach((item, i) => {
         setTimeout(() => {
           item.style.opacity = "1";
@@ -161,12 +146,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
 
-  /* ---------- Efecto 3D (tilt) en tarjetas ---------- */
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   if (canHover && !reduceMotion) {
     document.querySelectorAll(".tilt").forEach(card => {
-      const MAX = 8; // grados máximos de inclinación
+      const MAX = 8;
 
       card.addEventListener("mousemove", e => {
         const rect = card.getBoundingClientRect();
@@ -179,7 +163,6 @@ document.addEventListener("DOMContentLoaded", () => {
         card.style.transform =
           `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
 
-        // Posición del brillo (usado en las tarjetas de valores)
         card.style.setProperty("--mx", `${x * 100}%`);
         card.style.setProperty("--my", `${y * 100}%`);
       });
@@ -191,7 +174,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ---------- Parallax suave de los blobs del hero ---------- */
   const blobs = document.querySelectorAll(".hero__blob");
   if (canHover && !reduceMotion) {
     document.querySelector(".hero").addEventListener("mousemove", e => {
@@ -204,7 +186,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ---------- Toast (notificación) ---------- */
   let toastTimer;
   function showToast(message) {
     toast.textContent = message;

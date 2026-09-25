@@ -1,8 +1,3 @@
-/* =========================================================
-   PORTFOLIO DAVID — Contacto/contacto.js
-   JavaScript puro, sin librerías externas
-   ========================================================= */
-
 document.addEventListener("DOMContentLoaded", () => {
   const header      = document.getElementById("header");
   const navToggle   = document.getElementById("navToggle");
@@ -14,10 +9,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canHover     = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  /* ---------- Año en el footer ---------- */
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  /* ---------- Menú hamburguesa ---------- */
   function closeMenu() {
     navMenu.classList.remove("open");
     navToggle.classList.remove("open");
@@ -44,7 +37,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (window.innerWidth > 760) closeMenu();
   });
 
-  /* ---------- Scroll: header, barra de progreso y botón arriba ---------- */
   let ticking = false;
   function onScroll() {
     const scrollY = window.scrollY;
@@ -65,7 +57,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-  /* ---------- Animaciones al hacer scroll (reveal) ---------- */
   document.querySelectorAll(".contact-info .reveal").forEach((el, i) => {
     el.style.setProperty("--delay", `${0.15 + i * 0.12}s`);
   });
@@ -80,10 +71,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
 
-  /* ---------- Efecto 3D (tilt) en tarjetas ---------- */
   if (canHover && !reduceMotion) {
     document.querySelectorAll(".tilt").forEach(card => {
-      const MAX = 8; // grados máximos de inclinación
+      const MAX = 8;
 
       card.addEventListener("mousemove", e => {
         const rect = card.getBoundingClientRect();
@@ -104,7 +94,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ---------- Parallax suave de los blobs ---------- */
   const blobs = document.querySelectorAll(".hero__blob");
   if (canHover && !reduceMotion) {
     document.querySelector(".contact-hero").addEventListener("mousemove", e => {
@@ -117,7 +106,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ---------- Toast (notificación) ---------- */
   let toastTimer;
   function showToast(message) {
     toast.textContent = message;
@@ -126,7 +114,6 @@ document.addEventListener("DOMContentLoaded", () => {
     toastTimer = setTimeout(() => toast.classList.remove("show"), 3600);
   }
 
-  /* ---------- Formulario ---------- */
   const form     = document.getElementById("contactForm");
   const mensaje  = document.getElementById("mensaje");
   const counter  = document.getElementById("counter");
@@ -134,7 +121,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const MAX_CHARS = Number(mensaje.getAttribute("maxlength"));
   const EMAIL_RE  = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-  // Reglas de validación por campo: devuelven el mensaje de error o "" si es válido
   const rules = {
     nombre:  v => v.length < 2 ? "Escribe tu nombre (mínimo 2 caracteres)." : "",
     email:   v => !v ? "Necesito tu correo para poder responderte."
@@ -155,7 +141,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   Object.keys(rules).forEach(name => {
     const input = form.elements[name];
-    // Valida al salir del campo y, si ya tenía error, mientras se corrige
     input.addEventListener("blur", () => validateField(input));
     input.addEventListener("input", () => {
       if (input.closest(".field").classList.contains("invalid")) validateField(input);
@@ -175,7 +160,6 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
 
     const inputs = Object.keys(rules).map(name => form.elements[name]);
-    // Se validan todos (sin cortocircuito) para mostrar todos los errores a la vez
     const allValid = inputs.map(validateField).every(Boolean);
 
     if (!allValid) {
@@ -185,7 +169,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const data = new FormData(form);
-    // Asunto del correo que llega desde Formspree
     data.append("_subject", `[Portfolio] ${form.elements.asunto.value} — ${form.elements.nombre.value.trim()}`);
 
     const submitText = submit.firstChild.textContent;
@@ -201,7 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!response.ok) throw new Error(`Formspree respondió ${response.status}`);
 
       submit.classList.remove("sent");
-      void submit.offsetWidth; // reinicia la animación
+      void submit.offsetWidth;
       submit.classList.add("sent");
       showToast("✉️ ¡Mensaje enviado! Te responderé lo antes posible.");
 

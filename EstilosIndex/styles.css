@@ -1,17 +1,14 @@
-
-
-/* ---------- Variables ---------- */
 :root {
-  --bg: #111113;           /* negro mate */
+  --bg: #111113;
   --bg-alt: #16161a;
   --surface: #1c1c21;
   --ink: #ecebf2;
   --ink-soft: #a3a1b3;
   --line: #2c2b33;
 
-  --accent: #9b30ff;       /* violeta eléctrico */
-  --accent-2: #c77dff;     /* violeta claro */
-  --accent-3: #7a00ff;     /* violeta intenso */
+  --accent: #9b30ff;
+  --accent-2: #c77dff;
+  --accent-3: #7a00ff;
   --grad: linear-gradient(120deg, var(--accent-3) 0%, var(--accent) 50%, var(--accent-2) 100%);
 
   --dark: #0b0b0d;
@@ -27,7 +24,6 @@
   --header-h: 72px;
 }
 
-/* ---------- Reset ---------- */
 *,
 *::before,
 *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -58,7 +54,6 @@ svg {
 
 .container { width: min(1140px, 100% - 3rem); margin-inline: auto; }
 
-/* ---------- Barra de progreso ---------- */
 .scroll-progress {
   position: fixed; top: 0; left: 0; z-index: 200;
   height: 3px; width: 0;
@@ -66,18 +61,22 @@ svg {
   transition: width .1s linear;
 }
 
-/* ---------- Header / Nav ---------- */
 .header {
   position: fixed; inset: 0 0 auto 0; z-index: 100;
   height: var(--header-h);
-  transition: background .4s var(--ease), box-shadow .4s var(--ease), backdrop-filter .4s;
+  transition: box-shadow .4s var(--ease);
 }
-.header.scrolled {
+.header::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
   background: rgba(17, 17, 19, .82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 1px 0 var(--line);
+  opacity: 0;
+  transition: opacity .4s var(--ease);
+  pointer-events: none;
 }
+.header.scrolled::before { opacity: 1; }
+.header.scrolled { box-shadow: 0 1px 0 var(--line); }
 
 .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; }
 
@@ -123,7 +122,6 @@ svg {
 .nav__toggle.open span:nth-child(2) { opacity: 0; transform: translateX(-10px); }
 .nav__toggle.open span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
 
-/* ---------- Botones ---------- */
 .btn {
   display: inline-flex; align-items: center; gap: .6rem;
   padding: .9rem 1.8rem;
@@ -139,7 +137,6 @@ svg {
 .btn--ghost { border: 1.5px solid var(--ink); }
 .btn--ghost:hover { transform: translateY(-3px); background: var(--ink); color: var(--bg); }
 
-/* ---------- HERO ---------- */
 .hero {
   position: relative;
   min-height: 90vh; min-height: 90svh;
@@ -278,7 +275,6 @@ svg {
   100% { opacity: 0; transform: translateY(14px); }
 }
 
-/* ---------- Secciones ---------- */
 .section { padding: clamp(5rem, 10vw, 8rem) 0; position: relative; }
 .section--alt { background: var(--bg-alt); }
 .section--dark { background: var(--dark); color: #f1eff7; }
@@ -303,7 +299,6 @@ svg {
   color: transparent;
 }
 
-/* ---------- Sobre mí ---------- */
 .about {
   display: grid;
   grid-template-columns: 1fr 1.6fr;
@@ -378,7 +373,6 @@ svg {
 }
 .social__link img { width: 100%; height: 100%; object-fit: contain; }
 .social__link--github { background: #fff; }
-/* El icono de Instagram trae margen transparente: se amplía para igualar tamaños */
 .social__link--instagram img { transform: scale(1.66); }
 .social__link:hover,
 .social__link:focus-visible {
@@ -407,7 +401,6 @@ svg {
   50%      { text-shadow: 0 0 26px rgba(155, 48, 255, .9), 0 0 6px rgba(199, 125, 255, .6); }
 }
 
-/* ---------- Habilidades ---------- */
 .skills {
   display: grid;
   grid-template-columns: 1.35fr 1fr;
@@ -488,7 +481,6 @@ svg {
 }
 .soft:hover .soft__num { color: #fff; }
 
-/* ---------- Proyectos ---------- */
 .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
 
 .projects__label {
@@ -644,7 +636,6 @@ svg {
 }
 .soon__text { max-width: 400px; color: var(--ink-soft); }
 
-/* ---------- Valores empresas ---------- */
 .section--dark::before {
   content: ""; position: absolute; inset: 0;
   background:
@@ -695,12 +686,10 @@ svg {
 .value-card h3 { font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: .5rem; }
 .value-card p { color: #b7b3c7; font-size: .96rem; }
 
-/* ---------- Footer ---------- */
 .footer { background: var(--dark); color: #b7b3c7; border-top: 1px solid rgba(255, 255, 255, .08); padding: 2rem 0; }
 .footer__inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
 .footer p { font-size: .9rem; }
 
-/* ---------- Volver arriba ---------- */
 .to-top {
   position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 90;
   width: 50px; height: 50px;
@@ -715,7 +704,6 @@ svg {
 .to-top.show { opacity: 1; visibility: visible; transform: none; }
 .to-top:hover { background: var(--accent-2); transform: translateY(-4px); }
 
-/* ---------- Toast ---------- */
 .toast {
   position: fixed; left: 50%; bottom: 2rem; z-index: 300;
   max-width: calc(100% - 2rem);
@@ -731,7 +719,6 @@ svg {
 }
 .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
-/* ---------- Animaciones al hacer scroll ---------- */
 .reveal {
   opacity: 0;
   transform: translateY(40px);
@@ -742,10 +729,8 @@ svg {
 .reveal--right { transform: translateX(50px); }
 .reveal.visible { opacity: 1; transform: none; }
 
-/* Efecto tilt (lo controla JS) */
 .tilt { transform-style: preserve-3d; will-change: transform; }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 980px) {
   .skills, .projects { grid-template-columns: 1fr; }
   .about { grid-template-columns: 1fr; }
@@ -763,7 +748,10 @@ svg {
 
   .nav__menu {
     position: fixed; inset: 0;
+    width: 100%; height: 100vh; height: 100dvh;
     flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+    padding: calc(var(--header-h) + env(safe-area-inset-top)) 1.5rem calc(2rem + env(safe-area-inset-bottom));
+    overflow-y: auto; overscroll-behavior: contain;
     background: rgba(17, 17, 19, .97);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
@@ -788,6 +776,12 @@ svg {
   .nav__link { font-family: var(--font-serif); font-size: 1.8rem; color: var(--ink); }
 
   body.menu-open { overflow: hidden; }
+  body.menu-open .header { box-shadow: none; }
+
+  @media (max-height: 520px) {
+    .nav__menu { justify-content: flex-start; gap: .25rem; }
+    .nav__link { font-size: 1.3rem; }
+  }
 
   .values { grid-template-columns: 1fr; }
   .about__text p { text-align: left; }
@@ -799,7 +793,6 @@ svg {
   .footer__inner { justify-content: center; text-align: center; }
 }
 
-/* Accesibilidad: menos movimiento */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;

@@ -10,10 +10,8 @@
 </head>
 <body>
 
-  <!-- Barra de progreso de scroll -->
   <div class="scroll-progress" id="scrollProgress"></div>
 
-  <!-- ===== NAVEGACIÓN ===== -->
   <header class="header" id="header">
     <nav class="nav container">
       <a href="../index.html#inicio" class="nav__logo" aria-label="David - Inicio"><img src="../img/LogoEntrelazadoTransparente.png" alt="Logo de David"></a>
@@ -34,7 +32,6 @@
   </header>
 
   <main>
-    <!-- ===== CABECERA DE CONTACTO ===== -->
     <section class="contact-hero">
       <div class="hero__blob hero__blob--1"></div>
       <div class="hero__blob hero__blob--2"></div>
@@ -50,11 +47,9 @@
       </div>
     </section>
 
-    <!-- ===== FORMULARIO + INFO ===== -->
     <section class="section contact-section">
       <div class="container contact">
 
-        <!-- Formulario -->
         <form class="contact-form reveal reveal--left" id="contactForm" action="https://formspree.io/f/xeaoznej" method="POST" novalidate>
           <h2 class="contact-form__title">Envíame un mensaje</h2>
 
@@ -95,7 +90,6 @@
           </button>
         </form>
 
-        <!-- Información -->
         <aside class="contact-info">
           <article class="info-card reveal reveal--right tilt">
             <span class="info-card__icon">
@@ -103,7 +97,6 @@
             </span>
             <div>
               <h3>Correo</h3>
-              <!-- TODO: sustituir por tu correo -->
               <a href="mailto:davidsvnchz@gmail.com" class="info-card__link" id="emailLink">davidsvnchz@gmail.com</a>
             </div>
           </article>
@@ -121,19 +114,17 @@
           <article class="info-card info-card--social reveal reveal--right">
             <h3>Encuéntrame en</h3>
             <ul class="social">
-              <!-- TODO: sustituir por la URL de tu perfil de GitHub -->
               <li>
                 <a href="https://github.com/DavidSvnchz" class="social__link social__link--github" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                   <img src="../img/Git.png" alt="">
                 </a>
               </li>
-             
+
               <li>
                 <a href="https://www.instagram.com/davidsvnchz/" class="social__link social__link--instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                   <img src="../img/instagram.webp" alt="">
                 </a>
               </li>
-              <!-- TODO: sustituir por la URL de tu perfil de LinkedIn -->
               <li>
                 <a href="https://www.linkedin.com/in/david-s%C3%A1nchez-serradilla-8bb605296/?isSelfProfile=true" class="social__link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                   <img src="../img/Linkdn.webp" alt="">
@@ -146,7 +137,6 @@
     </section>
   </main>
 
-  <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="container footer__inner">
       <a href="../index.html#inicio" class="nav__logo" aria-label="David - Inicio"><img src="../img/LogoEntrelazadoTransparente.png" alt="Logo de David"></a>
@@ -154,12 +144,10 @@
     </div>
   </footer>
 
-  <!-- Botón volver arriba -->
   <button class="to-top" id="toTop" aria-label="Volver arriba">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </button>
 
-  <!-- Notificación -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="contacto.js"></script>
