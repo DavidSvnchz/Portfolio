@@ -233,17 +233,43 @@
           <div class="projects__block reveal">
             <h3 class="projects__label">Proyectos desplegados</h3>
 
-            <div class="soon">
-              <div class="soon__orbit">
-                <span class="soon__planet"></span>
-                <span class="soon__rocket">🚀</span>
+            <article class="project-card project-card--game tilt">
+              <a class="project-card__media" href="https://bit-exe.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Jugar a Bit.exe (se abre en una pestaña nueva)">
+                <img src="img/bit-exe.webp" width="1280" height="720" loading="lazy"
+                     alt="Captura de Bit.exe: Bit, un pequeño robot en pixel art, dispara un rayo láser contra varios virus sobre los tejados de una ciudad nocturna">
+                <span class="project-card__play">▶ Jugar</span>
+              </a>
+
+              <div class="project-card__top">
+                <div class="project-card__icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 4.9 6l-.6 3a2.5 2.5 0 0 1-4.3 1.2L15 16H9l-2 2.2A2.5 2.5 0 0 1 2.7 17l-.6-3A5 5 0 0 1 7 8z"/><path d="M7.5 11v3M6 12.5h3M15.5 12h.01M17.5 13.5h.01"/></svg>
+                </div>
+                <div class="chips">
+                  <span class="chip">JavaScript</span>
+                  <span class="chip">Canvas</span>
+                </div>
               </div>
-              <h4 class="soon__title">Próximamente<span class="soon__dots"><i>.</i><i>.</i><i>.</i></span></h4>
-              <p class="soon__text">
-                Aún no tengo proyectos publicados. Estoy trabajando en ellos con calma y
-                cuidado, porque lo importante no es solo lanzarlos, sino que merezcan la pena.
+
+              <h4 class="project-card__title">Bit.exe</h4>
+              <p class="project-card__desc">
+                Juego de plataformas en pixel art para el navegador. Bit sale de la Red para
+                eliminar a los virus que se han escapado: niveles con dificultad creciente, un jefe
+                final, mejoras que cambian su aspecto y su forma de atacar, y un ranking de puntos.
+                Hecho con JavaScript y Canvas, sin librerías.
               </p>
-            </div>
+
+              <ul class="project-card__facts">
+                <li><strong>20</strong><span>niveles</span></li>
+                <li><strong>7</strong><span>tipos de virus</span></li>
+                <li><strong>4</strong><span>mejoras</span></li>
+              </ul>
+
+              <div class="project-card__actions">
+                <a class="btn btn--primary" href="https://bit-exe.vercel.app" target="_blank" rel="noopener noreferrer">Jugar ahora</a>
+                <a class="btn btn--ghost" href="https://github.com/DavidSvnchz/bit-exe" target="_blank" rel="noopener noreferrer">Ver código</a>
+              </div>
+              <p class="project-card__note">Se juega con teclado y ratón.</p>
+            </article>
           </div>
         </div>
       </div>
