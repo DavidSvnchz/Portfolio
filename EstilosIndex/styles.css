@@ -362,7 +362,7 @@ svg {
 .about__social h3 { font-family: var(--font-serif); font-size: 1.5rem; }
 .about__social p { color: var(--ink-soft); font-size: .95rem; margin-bottom: 1.3rem; }
 
-.social { display: flex; gap: 1.2rem; justify-content: center; }
+.social { display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center; }
 .social__link {
   display: block;
   width: 64px; height: 64px;
@@ -453,6 +453,8 @@ svg {
 .skill__icon--linux  { background: rgba(236, 235, 242, .08); color: #ecebf2; }
 .skill__icon--git    { background: rgba(224, 52, 79, .16);  color: #ff6079; }
 .skill__icon--design { background: rgba(155, 48, 255, .16); color: #c77dff; }
+.skill__icon--js     { background: rgba(247, 223, 30, .14); color: #f7df1e; }
+.skill__icon--api    { background: rgba(51, 214, 230, .14); color: #5fe3ef; }
 
 .soft-list { flex: 1; display: grid; grid-auto-rows: 1fr; gap: .75rem; }
 .soft {
@@ -775,7 +777,66 @@ svg {
 
 .tilt { transform-style: preserve-3d; will-change: transform; }
 
+/* Hero: acceso directo al juego */
+.hero__game {
+  display: inline-flex; align-items: center; gap: .6rem;
+  margin-top: 1.6rem;
+  font-size: .95rem; color: var(--ink-soft);
+  border-bottom: 1px dashed rgba(199, 125, 255, .5);
+  padding-bottom: .15rem;
+  animation: fadeUp .9s 1.05s var(--ease) both;
+  transition: color .3s, border-color .3s;
+}
+.hero__game strong { color: var(--accent-2); }
+.hero__game:hover { color: var(--ink); border-color: var(--accent-2); }
+
+/* Proyecto destacado (Bit.exe) a todo lo ancho */
+.featured {
+  background: var(--surface);
+  border: 1px solid rgba(155, 48, 255, .4);
+  border-radius: calc(var(--radius) + 8px);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 3rem;
+}
+.featured__media { position: relative; display: block; aspect-ratio: 16 / 9; width: 100%; background: var(--dark); overflow: hidden; border-bottom: 1px solid var(--line); }
+.featured__media img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; transition: transform .6s var(--ease); }
+.featured__media:hover img, .featured__media:focus-visible img { transform: scale(1.04); }
+.featured__media:focus-visible { outline: 2px solid var(--accent-2); outline-offset: -2px; }
+.featured__media:hover .project-card__play { background: var(--accent); transform: translateY(-2px); }
+.featured__live {
+  position: absolute; left: 1rem; top: 1rem;
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .35rem .9rem; font-size: .8rem; font-weight: 700;
+  color: #fff; background: rgba(17, 17, 19, .78);
+  border-radius: 999px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.featured__body {
+  padding: clamp(1.6rem, 3vw, 2.6rem);
+  display: grid; grid-template-columns: 1.1fr 1fr; column-gap: clamp(2rem, 4vw, 3.5rem);
+}
+.featured__intro, .featured__extra { display: flex; flex-direction: column; min-width: 0; }
+.featured__title { font-family: var(--font-serif); font-size: clamp(2.2rem, 4vw, 3rem); line-height: 1.05; margin-bottom: .8rem; }
+.featured__desc { color: var(--ink-soft); margin-bottom: 1.4rem; }
+.featured__tech { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.4rem; }
+.featured__subtitle {
+  font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-soft); margin-bottom: .7rem;
+}
+.featured__wins { display: grid; gap: .7rem; margin-bottom: 1.8rem; }
+.featured__wins li {
+  position: relative; padding-left: 1.4rem;
+  font-size: .93rem; line-height: 1.55; color: var(--ink-soft);
+}
+.featured__wins li::before {
+  content: ""; position: absolute; left: 0; top: .55em;
+  width: 8px; height: 8px; border-radius: 2px; background: var(--accent-2);
+}
+.featured__wins strong { color: var(--ink); }
+.featured__next { color: var(--accent-2); font-weight: 600; }
+
 @media (max-width: 980px) {
+  .featured__body { grid-template-columns: 1fr; }
   .skills, .projects { grid-template-columns: 1fr; }
   .about { grid-template-columns: 1fr; }
   .about__visual { max-width: 420px; width: 100%; margin-inline: auto; }
@@ -829,6 +890,9 @@ svg {
 
   .values { grid-template-columns: 1fr; }
   .about__text p { text-align: left; }
+  .about__social { padding: 1.6rem 1rem; }
+  .social { gap: .8rem; }
+  .social__link { width: 56px; height: 56px; }
   .steps__item { font-size: .68rem; }
   .project-card { padding: 1.5rem; }
   .project-card__media { margin: -1.5rem -1.5rem 1.4rem; }
