@@ -374,6 +374,7 @@ svg {
 .social__link img { width: 100%; height: 100%; object-fit: contain; }
 .social__link--github { background: #fff; }
 .social__link--instagram img { transform: scale(1.66); }
+.social__link--perfil img { object-fit: cover; }
 .social__link:hover,
 .social__link:focus-visible {
   transform: translateY(-4px) scale(1.08);
